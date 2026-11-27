@@ -29,4 +29,4 @@ ansible-playbook opdracht3.yaml   # opdracht 3: voorwaardelijke taken
 
 **Wanneer:** `import_tasks` als de taken altijd hetzelfde zijn. `include_tasks` als pas tijdens de run bepaald wordt wat er geladen moet worden, bijvoorbeeld met een loop of een variabele.
 
-**Waarom roles:** een role bundelt taken, variabelen, templates en handlers op één plek. Zo kun je ze hergebruiken in andere playbooks en houd je je playbook kort.
+**Waarom roles:** een role bundelt taken, variabelen, templates en handlers op een plek. Zo kun je ze hergebruiken in andere playbooks en houd je je playbook kort.
