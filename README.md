@@ -38,7 +38,7 @@ ansible-playbook opdracht3.yaml   # opdracht 3: voorwaardelijke taken
 - `group_vars/web/vars.yml`: `nginx_port: 8080`
 - `host_vars/db-1/vars.yml`: `db_name: myapp`
 - `roles/role_web`: lokale role, nginx op poort `nginx_port`, `index.html.j2` toont hostname en datum
-- `role_db`: installeert mariadb-server en maakt database `db_name`. Staat op Ansible Galaxy (`petaki224.role_db`), code in https://github.com/Petaki224/role_db
+- `role_db`: installeert mariadb-server en maakt database `db_name`. Staat op Ansible Galaxy (`Petaki224.role_db`), code in https://github.com/Petaki224/role_db
 
 ```bash
 ansible-galaxy role install -r requirements.yml

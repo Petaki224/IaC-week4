@@ -10,4 +10,4 @@
   hosts: db
   become: true
   roles:
-    - petaki224.role_db
+    - Petaki224.role_db
