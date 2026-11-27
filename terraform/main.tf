@@ -1,4 +1,4 @@
-# Lab 4 opdracht 1: 1 vm op proxmox, inloggen met ssh key
+# Lab 4 opdracht 4: 3 vm's op proxmox (web-1, web-2 en db-1)
 
 locals {
   ssh_public_key = trimspace(file(pathexpand(var.ssh_public_key_file)))
@@ -13,14 +13,15 @@ resource "proxmox_download_file" "ubuntu" {
 }
 
 resource "proxmox_virtual_environment_file" "user_data" {
+  for_each     = var.vms
   content_type = "snippets"
   datastore_id = var.snippets_datastore
   node_name    = var.node_name
 
   source_raw {
-    file_name = "week4-vm-user-data.yaml"
+    file_name = "${each.key}-user-data.yaml"
     data = templatefile("${path.module}/cloud-init/user-data.yaml.tftpl", {
-      hostname       = "week4-vm"
+      hostname       = each.key
       username       = var.vm_user
       ssh_public_key = local.ssh_public_key
       packages       = var.packages
@@ -29,9 +30,10 @@ resource "proxmox_virtual_environment_file" "user_data" {
 }
 
 resource "proxmox_virtual_environment_vm" "vm" {
-  name      = "week4-vm"
+  for_each  = var.vms
+  name      = each.key
   node_name = var.node_name
-  tags      = ["iac", "week4"]
+  tags      = ["iac", "week4", each.value]
 
   agent {
     enabled = true
@@ -59,7 +61,7 @@ resource "proxmox_virtual_environment_vm" "vm" {
 
   initialization {
     datastore_id      = var.vm_datastore
-    user_data_file_id = proxmox_virtual_environment_file.user_data.id
+    user_data_file_id = proxmox_virtual_environment_file.user_data[each.key].id
 
     ip_config {
       ipv4 {

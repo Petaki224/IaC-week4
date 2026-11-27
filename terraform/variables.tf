@@ -82,3 +82,13 @@ variable "packages" {
   type    = list(string)
   default = []
 }
+
+# VMs: naam => ansible groep
+variable "vms" {
+  type = map(string)
+  default = {
+    "web-1" = "web"
+    "web-2" = "web"
+    "db-1"  = "db"
+  }
+}

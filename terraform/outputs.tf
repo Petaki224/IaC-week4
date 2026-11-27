@@ -1,17 +1,20 @@
 locals {
-  vm_ip = try([for ip in flatten(proxmox_virtual_environment_vm.vm.ipv4_addresses) : ip if ip != "127.0.0.1"][0], "unknown")
+  vm_ips = {
+    for name, vm in proxmox_virtual_environment_vm.vm :
+    name => try([for ip in flatten(vm.ipv4_addresses) : ip if ip != "127.0.0.1"][0], "unknown")
+  }
 }
 
-output "vm_ip" {
-  value = local.vm_ip
+output "vm_ips" {
+  value = local.vm_ips
 }
 
-# terraform maakt de inventory met app_name=demoapp
+# terraform maakt de inventory met de groepen web en db
 resource "local_file" "inventory" {
   filename        = "${path.module}/../inventory.ini"
   file_permission = "0644"
   content = templatefile("${path.module}/inventory.tftpl", {
-    name = proxmox_virtual_environment_vm.vm.name
-    ip   = local.vm_ip
+    web = { for name, group in var.vms : name => local.vm_ips[name] if group == "web" }
+    db  = { for name, group in var.vms : name => local.vm_ips[name] if group == "db" }
   })
 }

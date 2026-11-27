@@ -1,0 +1,13 @@
+---
+# Lab 4 opdracht 4 (productie)
+- name: Webservers
+  hosts: web
+  become: true
+  roles:
+    - role_web
+
+- name: Databaseserver
+  hosts: db
+  become: true
+  roles:
+    - petaki224.role_db

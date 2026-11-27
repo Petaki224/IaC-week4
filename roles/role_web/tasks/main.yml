@@ -1,0 +1,25 @@
+---
+- name: Installeer nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+
+- name: Laat nginx luisteren op nginx_port
+  ansible.builtin.template:
+    src: default.j2
+    dest: /etc/nginx/sites-available/default
+    mode: "0644"
+  notify: Herstart nginx
+
+- name: Zet index.html met hostname en datum
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    mode: "0644"
+
+- name: Start en enable nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

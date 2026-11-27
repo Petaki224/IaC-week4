@@ -1,4 +1,12 @@
-${name} ansible_host=${ip} app_name="demoapp"
+[web]
+%{ for name, ip in web ~}
+${name} ansible_host=${ip}
+%{ endfor ~}
+
+[db]
+%{ for name, ip in db ~}
+${name} ansible_host=${ip}
+%{ endfor ~}
 
 [all:vars]
 ansible_user=iac
