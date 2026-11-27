@@ -23,23 +23,10 @@ ansible-playbook opdracht2.yaml   # opdracht 2: variabelen
 ansible-playbook opdracht3.yaml   # opdracht 3: voorwaardelijke taken
 ```
 
-## Includes, imports en roles (branch tasks)
+## Includes, imports en roles
 
-```bash
-ansible-playbook site.yaml --list-tasks
-ansible-playbook site.yaml
-```
+**Verschil:** `import_tasks` is statisch: de taken worden ingeladen bij het inlezen van het playbook. `include_tasks` is dynamisch: de taken worden pas ingeladen tijdens de run.
 
-### Verschil tussen import_tasks en include_tasks
+**Wanneer:** `import_tasks` als de taken altijd hetzelfde zijn. `include_tasks` als pas tijdens de run bepaald wordt wat er geladen moet worden, bijvoorbeeld met een loop of een variabele.
 
-- `import_tasks` is statisch: Ansible laadt de taken al in bij het inlezen van het playbook, voordat er iets draait. Daarom zie je ze bij `--list-tasks` gewoon staan, en gelden `when` en tags voor elke taak apart.
-- `include_tasks` is dynamisch: Ansible laadt de taken pas in op het moment dat die regel wordt uitgevoerd. Bij `--list-tasks` zie je alleen de include zelf, en tijdens de run zie je eerst de regel `included: ...`.
-
-Wanneer gebruik je welke:
-
-- `import_tasks` als de taken altijd hetzelfde zijn en je ze vooraf wilt kunnen zien (bijv. met `--list-tasks` of tags).
-- `include_tasks` als pas tijdens de run bepaald wordt wat er geladen moet worden, bijvoorbeeld met een variabele bestandsnaam, een `loop` of een `when` op basis van een uitkomst eerder in de run.
-
-### Waarom roles handig zijn
-
-Een role bundelt taken, variabelen, templates en handlers in een vaste mappenstructuur. Daardoor kun je dezelfde functionaliteit (zoals `role_firewall`) hergebruiken in meerdere playbooks en projecten, blijft je playbook kort en overzichtelijk, en kun je roles delen via Ansible Galaxy.
+**Waarom roles:** een role bundelt taken, variabelen, templates en handlers op één plek. Zo kun je ze hergebruiken in andere playbooks en houd je je playbook kort.
