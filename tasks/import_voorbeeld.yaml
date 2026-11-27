@@ -1,0 +1,4 @@
+---
+- name: Taak uit import_tasks
+  ansible.builtin.debug:
+    msg: "Deze taak is statisch ingeladen met import_tasks"

@@ -1,0 +1,23 @@
+---
+- name: Installeer UFW
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+    update_cache: true
+
+# Nodig: zonder deze regel blokkeert UFW SSH en kan Ansible niet meer bij de VM
+- name: Sta SSH toe
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+
+- name: Zet poort 8080 open
+  community.general.ufw:
+    rule: allow
+    port: "8080"
+    proto: tcp
+
+- name: Zet UFW aan
+  community.general.ufw:
+    state: enabled

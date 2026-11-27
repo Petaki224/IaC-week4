@@ -1,0 +1,15 @@
+---
+# Lab 4 opdracht 4: includes, imports en role_firewall
+- name: Includes en imports
+  hosts: all
+  become: true
+
+  roles:
+    - role_firewall
+
+  tasks:
+    - name: Statisch inladen
+      ansible.builtin.import_tasks: tasks/import_voorbeeld.yaml
+
+    - name: Dynamisch inladen
+      ansible.builtin.include_tasks: tasks/include_voorbeeld.yaml
