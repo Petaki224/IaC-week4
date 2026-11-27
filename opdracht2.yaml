@@ -1,0 +1,32 @@
+---
+# Lab 4 opdracht 2: variabelen gebruiken in een playbook
+- name: Variabelen gebruiken
+  hosts: all
+  become: true
+  vars:
+    motd_message: "Welkom bij het lab"
+
+  tasks:
+    - name: Zet motd_message in /etc/motd
+      ansible.builtin.copy:
+        content: "{{ motd_message }}\n"
+        dest: /etc/motd
+
+    - name: Maak /etc/app.conf met app_name uit de inventory
+      ansible.builtin.copy:
+        content: "Application = {{ app_name }}\n"
+        dest: /etc/app.conf
+
+    - name: Voer uname -r uit
+      ansible.builtin.command: uname -r
+      register: kernel_version
+
+    - name: Schrijf kernel_version.stdout naar /tmp/kernel.txt
+      ansible.builtin.copy:
+        content: "{{ kernel_version.stdout }}\n"
+        dest: /tmp/kernel.txt
+
+    - name: Zet ansible_distribution in /tmp/facts.txt
+      ansible.builtin.copy:
+        content: "{{ ansible_distribution }}\n"
+        dest: /tmp/facts.txt
