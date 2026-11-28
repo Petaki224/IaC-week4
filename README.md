@@ -1,28 +1,21 @@
 # IaC week 4 - Ansible
 
-Uitwerking van lab 4 (repository `les-03` in het lab). Uitgevoerd op mijn eigen homelab: Proxmox VE in plaats van ESXi.
+Lab 4 (repository les-03 in het lab). Gedaan op mijn homelab met Proxmox in plaats van ESXi.
 
 ## VM deployen
 
-Branch `test`: 1 VM. Branch `productie`: 3 VM's (web-1, web-2, db-1) vanuit hetzelfde manifest, met in de inventory de groepen `web` en `db`.
+- branch test: 1 vm, met app_name="demoapp" in de inventory
+- branch productie: 3 vm's (web-1, web-2 en db-1), met de groepen web en db in de inventory
 
-```bash
-cd terraform
-cp terraform.tfvars.example terraform.tfvars   # vul pm_api_token in
-terraform init
-terraform apply
-cd ..
-```
-
-Terraform maakt 1 Ubuntu 24.04 VM. Inloggen gaat met SSH-key (cloud-init). Terraform schrijft zelf de Ansible inventory `inventory.ini`, met bij de host `app_name="demoapp"`.
+In de map terraform: terraform init en terraform apply. Terraform maakt zelf de inventory.ini voor Ansible. Inloggen op de vm's gaat met een ssh key via cloud-init.
 
 ## Ansible gebruiken
 
-`ansible.cfg` wijst naar `inventory.ini`, dus `-i` is niet nodig.
+ansible.cfg wijst naar inventory.ini, dus -i is niet nodig.
 
 ```bash
-ansible-playbook opdracht2.yaml   # opdracht 2: variabelen
-ansible-playbook opdracht3.yaml   # opdracht 3: voorwaardelijke taken
+ansible-playbook opdracht2.yaml
+ansible-playbook opdracht3.yaml
 ```
 
 ## Includes, imports en roles
@@ -31,14 +24,14 @@ ansible-playbook opdracht3.yaml   # opdracht 3: voorwaardelijke taken
 
 **Wanneer:** `import_tasks` als de taken altijd hetzelfde zijn. `include_tasks` als pas tijdens de run bepaald wordt wat er geladen moet worden, bijvoorbeeld met een loop of een variabele.
 
-**Waarom roles:** een role bundelt taken, variabelen, templates en handlers op één plek. Zo kun je ze hergebruiken in andere playbooks en houd je je playbook kort.
+**Waarom roles:** een role bundelt taken, variabelen, templates en handlers op een plek. Zo kun je ze hergebruiken in andere playbooks en houd je je playbook kort.
 
-## Productie (branch productie)
+## Productie
 
-- `group_vars/web/vars.yml`: `nginx_port: 8080`
-- `host_vars/db-1/vars.yml`: `db_name: myapp`
-- `roles/role_web`: lokale role, nginx op poort `nginx_port`, `index.html.j2` toont hostname en datum
-- `role_db`: installeert mariadb-server en maakt database `db_name`. Staat op Ansible Galaxy (`Petaki224.role_db`), code in https://github.com/Petaki224/role_db
+- group_vars/web/vars.yml: nginx_port: 8080
+- host_vars/db-1/vars.yml: db_name: myapp
+- roles/role_web: nginx op poort nginx_port, index.html.j2 laat hostname en datum zien
+- role_db: mariadb-server met database db_name, staat op Ansible Galaxy (Petaki224.role_db) en de code staat in https://github.com/Petaki224/role_db
 
 ```bash
 ansible-galaxy role install -r requirements.yml
